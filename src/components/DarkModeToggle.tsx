@@ -21,10 +21,16 @@ const DarkModeToggle = () => {
   return (
     <button
       onClick={() => setDark(!dark)}
-      className="inline-flex items-center justify-center rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+      className="relative inline-flex items-center justify-center h-10 w-10 rounded-full bg-secondary/80 hover:bg-secondary text-secondary-foreground transition-all duration-300 hover:scale-105 active:scale-95 shadow-sm border border-border/50"
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      title={dark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+      <span className="sr-only">Toggle theme</span>
+      {dark ? (
+        <Sun className="h-4 w-4 text-amber-400 transition-transform duration-300 rotate-0 hover:rotate-45" />
+      ) : (
+        <Moon className="h-4 w-4 text-emerald-600 dark:text-emerald-400 transition-transform duration-300 rotate-0 hover:-rotate-12" />
+      )}
     </button>
   );
 };

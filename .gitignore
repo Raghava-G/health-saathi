@@ -1,4 +1,32 @@
-# Logs
+# Environment Variables & Secret Keys (CRITICAL - DO NOT COMMIT)
+.env
+.env.*
+!.env.example
+*.env
+backend/.env
+backend/.env.*
+
+# Databases & SQLite Storage
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+health_saathi.db
+backend/health_saathi.db
+
+# Dependencies
+node_modules
+backend/node_modules
+.pnpm-store
+
+# Production Builds
+dist
+dist-ssr
+
+# Binary Lock Files
+bun.lockb
+
+# Logs & Debug Output
 logs
 *.log
 npm-debug.log*
@@ -7,16 +35,11 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
+# OS & IDE Files
+.DS_Store
 .vscode/*
 !.vscode/extensions.json
 .idea
-.DS_Store
 *.suo
 *.ntvs*
 *.njsproj
